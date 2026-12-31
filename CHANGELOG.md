@@ -3,6 +3,11 @@
 All notable changes across all packages in this monorepo.
 Generated from individual package changelogs — do not edit manually.
 
+## 2026-12-31
+
+- Mark wallet logos as decorative so screen readers announce each wallet name once in the connector list and WalletConnect picker. [`25317a8`](https://github.com/1001-digital/layers/commit/25317a8)
+  _`components.evm`, `layers.evm`_
+
 ## 2026-11-09
 
 - Use configured RPC URLs in chain defaults as well as Wagmi transports. MetaMask ([#114](https://github.com/1001-digital/layers/pull/114)) [`add1f33`](https://github.com/1001-digital/layers/commit/add1f33)
@@ -197,14 +202,6 @@ Generated from individual package changelogs — do not edit manually.
   `EvmArtifact` uses the same inspection result, so artifact rendering and `Embed`
   no longer issue duplicate HEAD probes.
   _`components`, `components.evm`, `layers.base`, `layers.evm`_
-
-## 2026-07-22
-
-- Declare `@x402/*` as dependencies so consumer builds keep working with `@coinbase/cdp-sdk` >= 1.53: [`b924b3c`](https://github.com/1001-digital/layers/commit/b924b3c)
-  - `@base-org/account` (pulled in for the Base connector) depends on `@coinbase/cdp-sdk`, and since 1.53.0 the SDK does static named imports from its _optional_ peer deps `@x402/core|evm|extensions|svm`. When they're absent, Vite substitutes an empty shim and consumer Nuxt builds fail with `"toClientEvmSigner" is not exported by "__vite-optional-peer-dep:@x402/evm..."`.
-  - Adding the four packages as regular dependencies of the layer puts them in every consumer's resolution graph, so pnpm links them as the SDK's peers and the imports resolve.
-  - Remove again once the SDK guards these imports (lazy import or hard dependency).
-  _`layers.evm`_
 
 ## 2026-04-13
 
@@ -546,6 +543,12 @@ Generated from individual package changelogs — do not edit manually.
 
 - Route `@1001-digital/components` and `@1001-digital/components.evm` package imports through a Nuxt-layer facade so consumer/layer component overrides apply to package-level imports (e.g. `<Button>` inside `EvmConnectDialog` will pick up an app's override of `Button`). [`227d6a6`](https://github.com/1001-digital/layers/commit/227d6a6)
   _`layers.base`, `layers.evm`_
+
+- Declare `@x402/*` as dependencies so consumer builds keep working with `@coinbase/cdp-sdk` >= 1.53: [`b924b3c`](https://github.com/1001-digital/layers/commit/b924b3c)
+  - `@base-org/account` (pulled in for the Base connector) depends on `@coinbase/cdp-sdk`, and since 1.53.0 the SDK does static named imports from its _optional_ peer deps `@x402/core|evm|extensions|svm`. When they're absent, Vite substitutes an empty shim and consumer Nuxt builds fail with `"toClientEvmSigner" is not exported by "__vite-optional-peer-dep:@x402/evm..."`.
+  - Adding the four packages as regular dependencies of the layer puts them in every consumer's resolution graph, so pnpm links them as the SDK's peers and the imports resolve.
+  - Remove again once the SDK guards these imports (lazy import or hard dependency).
+  _`layers.evm`_
 
 - Fix Nuxt SSR crash from the `baseAccount` wagmi connector. [`fe1eca0`](https://github.com/1001-digital/layers/commit/fe1eca0)
   `@base-org/account`'s telemetry init runs eagerly inside `createBaseAccountSDK`, called by the connector's `getProvider()` during wagmi's SSR `reconnect()` step. On the server it has no `window`/`document` and throws `Telemetry is not supported in non-browser environments`, surfacing as an `unhandledRejection` in dev logs.

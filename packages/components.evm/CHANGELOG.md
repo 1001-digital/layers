@@ -1,5 +1,13 @@
 # @1001-digital/components.evm
 
+## 4.2.2
+
+### Patch Changes
+
+- [`25317a8`](https://github.com/1001-digital/layers/commit/25317a8697d95284bb7430ff6f05edf72ad06442) Thanks [@jwahdatehagh](https://github.com/jwahdatehagh)! - Mark wallet logos as decorative so screen readers announce each wallet name once in the connector list and WalletConnect picker.
+
+- [`25317a8`](https://github.com/1001-digital/layers/commit/25317a8697d95284bb7430ff6f05edf72ad06442) Thanks [@jwahdatehagh](https://github.com/jwahdatehagh)! - Preserve the original wallet connector when connecting while Wagmi is restoring a session. This prevents a stack overflow when a user connects immediately after opening the site.
+
 ## 4.2.1
 
 ### Patch Changes

@@ -1,5 +1,16 @@
 # @1001-digital/layers.evm
 
+## 4.0.5
+
+### Patch Changes
+
+- [`25317a8`](https://github.com/1001-digital/layers/commit/25317a8697d95284bb7430ff6f05edf72ad06442) Thanks [@jwahdatehagh](https://github.com/jwahdatehagh)! - Keep the optional IPFS gateway in Nuxt’s inferred app config so apps without a gateway can typecheck the wagmi plugin. An empty value still leaves the gateway unset.
+
+  Serve extracted CSS in EVM apps to prevent Nuxt 4.7 from rendering a client-only component placeholder as a head style during production SSR.
+
+- Updated dependencies [[`25317a8`](https://github.com/1001-digital/layers/commit/25317a8697d95284bb7430ff6f05edf72ad06442), [`25317a8`](https://github.com/1001-digital/layers/commit/25317a8697d95284bb7430ff6f05edf72ad06442)]:
+  - @1001-digital/components.evm@4.2.2
+
 ## 4.0.4
 
 ### Patch Changes
