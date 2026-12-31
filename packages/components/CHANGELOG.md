@@ -1,5 +1,14 @@
 # @1001-digital/components
 
+## 2.11.2
+
+### Patch Changes
+
+- [`41b1650`](https://github.com/1001-digital/layers/commit/41b1650cd2fde813a6ec471cd698cc57e711bef1) Thanks [@jwahdatehagh](https://github.com/jwahdatehagh)! - Link each package to its source directory and publish with npm provenance from GitHub Actions.
+
+- Updated dependencies [[`41b1650`](https://github.com/1001-digital/layers/commit/41b1650cd2fde813a6ec471cd698cc57e711bef1)]:
+  - @1001-digital/styles@2.8.2
+
 ## 2.11.1
 
 ### Patch Changes

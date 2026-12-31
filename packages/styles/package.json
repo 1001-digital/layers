@@ -5,7 +5,7 @@
     "url": "git+https://github.com/1001-digital/layers.git",
     "directory": "packages/styles"
   },
-  "version": "2.8.1",
+  "version": "2.8.2",
   "type": "module",
   "main": "./src/index.css",
   "style": "./src/index.css",
