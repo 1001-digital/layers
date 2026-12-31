@@ -46,6 +46,10 @@ const normalizeViteAliases = (
 export default defineNuxtConfig({
   extends: ['@1001-digital/layers.base'],
 
+  // Nuxt 4.7 can inline a server placeholder as CSS when the EVM facade
+  // imports client-only SFCs. Serving CSS files avoids executing setup in unhead.
+  features: { inlineStyles: false },
+
   modules: ['@wagmi/vue/nuxt'],
 
   alias: {

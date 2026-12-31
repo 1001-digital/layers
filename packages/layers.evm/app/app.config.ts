@@ -12,6 +12,8 @@ export default defineAppConfig({
     ens: {
       mode: 'indexer',
     },
+    // Keep this key in Nuxt's inferred app config even when the app omits it.
+    ipfsGateway: '',
     arweaveGateway: 'https://arweave.net/',
     inAppWallet: {
       enabled: false,

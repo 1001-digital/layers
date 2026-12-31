@@ -37,7 +37,7 @@ export default defineNuxtPlugin({
       walletConnectProjectId: runtimeConfig.walletConnectProjectId || undefined,
       ensMode: appConfig.evm?.ens?.mode || 'indexer',
       ensIndexers: indexers,
-      ipfsGateway: appConfig.evm?.ipfsGateway,
+      ipfsGateway: appConfig.evm?.ipfsGateway || undefined,
       arweaveGateway: appConfig.evm?.arweaveGateway,
       baseURL: nuxtApp.$config.app.baseURL,
       inAppWalletEnabled: appConfig.evm?.inAppWallet?.enabled,

@@ -60,13 +60,16 @@
       <img
         v-if="ICONS[connector.name] || connector.icon"
         :src="ICONS[connector.name] || connector.icon"
-        :alt="connector.name"
+        alt=""
       />
       <div
         v-else
         class="default-wallet-icon"
       >
-        <Icon name="wallet" />
+        <Icon
+          name="wallet"
+          aria-hidden="true"
+        />
       </div>
       <span>{{ connector.name }}</span>
     </Button>
@@ -77,7 +80,7 @@
     >
       <img
         :src="safeIcon"
-        alt="Safe"
+        alt=""
       />
       <span>Safe</span>
     </Button>
@@ -93,7 +96,7 @@
     >
       <img
         :src="inAppIcon"
-        alt="Seed Phrase"
+        alt=""
       />
       <span>In App</span>
     </Button>
@@ -110,7 +113,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, toRaw, watch } from 'vue'
 import type { Connector } from '@wagmi/vue'
 import {
   useConnect,
@@ -244,7 +247,9 @@ const login = async (connector: Connector) => {
   }
 
   try {
-    await connectAsync({ connector, chainId: chainId.value })
+    // Keep Wagmi's original connector identity if reconnect-on-mount is
+    // still running. Comparing a Vue proxy to its raw emitter can recurse.
+    await connectAsync({ connector: toRaw(connector), chainId: chainId.value })
 
     emit('connected')
 

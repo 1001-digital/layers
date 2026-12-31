@@ -32,7 +32,7 @@
       >
         <img
           :src="explorer.imageUrl(wallet)"
-          :alt="wallet.name"
+          alt=""
           loading="lazy"
         />
         <span>{{ wallet.name }}</span>
