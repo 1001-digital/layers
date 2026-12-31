@@ -5,7 +5,7 @@
     "url": "git+https://github.com/1001-digital/layers.git",
     "directory": "packages/components"
   },
-  "version": "2.11.1",
+  "version": "2.11.2",
   "type": "module",
   "main": "./src/index.ts",
   "sideEffects": [
