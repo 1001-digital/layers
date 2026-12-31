@@ -1,5 +1,10 @@
 {
   "name": "@1001-digital/layers.base",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1001-digital/layers.git",
+    "directory": "packages/layers.base"
+  },
   "type": "module",
   "version": "2.1.11",
   "main": "./nuxt.config.ts",

@@ -24,7 +24,22 @@ When changesets are merged to `master`, the release workflow opens or updates a 
 
 ## Publish
 
-Merging the version PR triggers npm publishing for changed packages.
+Merging the version PR publishes the new versions from `master`. The publish job uses
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) with GitHub OIDC.
+It needs no npm token. Only this job can request an identity token, and the GitHub
+`npm` environment accepts deployments only from `master`.
+
+For each new package, set its `repository.url` to `git+https://github.com/1001-digital/layers.git`
+and its `repository.directory` to the package path. After the first manual publish,
+register the publisher with a maintainer account that has two-factor authentication enabled.
+
+```bash
+npm trust github "@1001-digital/<package>" --repo 1001-digital/layers --file release.yml --env npm --allow-publish
+```
+
+Publish the next version through the workflow within 48 hours of registration to
+activate the connection. Check the provenance link on npm for the release commit.
+If the workflow file or environment changes, update the trusted publisher on each package.
 
 ## Local Release Maintenance
 

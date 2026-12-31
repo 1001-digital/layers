@@ -1,5 +1,10 @@
 {
   "name": "@1001-digital/components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1001-digital/layers.git",
+    "directory": "packages/components"
+  },
   "version": "2.11.1",
   "type": "module",
   "main": "./src/index.ts",
